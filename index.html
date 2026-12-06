@@ -1,1 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111833">
+  <meta name="description" content="Новогодняя игра на твёрдый [Р]. 39 слов и четыре уровня.">
+  <title>Снежная почта Деда Мороза</title>
+  <link rel="icon" href="art/rocket.webp" type="image/webp">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="game">
+    <main class="scene" id="scene">
+      <h1 class="sr-only">Снежная почта Деда Мороза</h1>
+      <div class="toolbar">
+        <div class="tools" role="group" aria-label="Управление игрой">
+          <button class="tool-button" id="levels-button" type="button" aria-label="Выбор уровня" hidden><span class="levels-icon" aria-hidden="true"></span></button>
+          <button class="tool-button" id="pause" aria-label="Пауза" title="Пауза" disabled hidden><span class="pause-icon" aria-hidden="true"></span></button>
+          <button class="tool-button" id="sound" aria-label="Звук" aria-pressed="true" title="Звук"><span aria-hidden="true" id="sound-icon">♪</span></button>
+          <button class="tool-button" id="fullscreen" aria-label="На весь экран" title="На весь экран"><span aria-hidden="true">⛶</span></button>
+        </div>
+        <div class="progress" id="progress" aria-label="Доставленные подарки" hidden>
+          <span class="progress-caption"><span id="level-label"></span> <strong id="count"></strong></span>
+          <div class="progress-lights" id="progress-lights" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="landscapes" id="landscapes" aria-hidden="true">
+        <img class="landscape current" src="art/village.webp" alt="">
+        <img class="landscape" src="art/forest.webp" alt="">
+        <img class="landscape" src="art/aurora.webp" alt="">
+      </div>
+      <div class="gift-preview" id="gift-preview" role="group" aria-label="Текущий подарок" hidden></div>
+      <div class="snow snow-distant" id="snow-distant" aria-hidden="true"></div>
+      <div class="village" id="village" aria-hidden="true"></div>
+      <div class="snow snow-near" id="snow-near" aria-hidden="true"></div>
+      <div class="guide" id="guide" hidden aria-hidden="true"></div>
+      <div class="sleigh" id="sleigh" aria-hidden="true"><img fetchpriority="high" src="art/sleigh.webp" alt=""></div>
+      <img class="parcel" id="parcel" alt="" hidden aria-hidden="true">
 
+      <div class="controls" id="controls" hidden>
+        <div class="instruction">
+          <p class="instruction-title" id="instruction-title">Назови подарок</p>
+          <p class="instruction-detail" id="instruction-detail">Сбрось его над трубой.</p>
+        </div>
+        <button class="drop-button" id="drop" type="button" disabled><span aria-hidden="true">🎁</span> Сбросить</button>
+      </div>
+
+      <section class="start" id="start" aria-labelledby="start-title">
+        <div class="start-card">
+          <h2 id="start-title">Выбери уровень</h2>
+          <p>Назови подарок и сбрось его над трубой.</p>
+          <div class="level-grid" id="level-grid"></div>
+        </div>
+      </section>
+      <p id="announcement" class="sr-only" role="status"></p>
+    </main>
+  </div>
+
+  <dialog class="ending" id="ending" aria-labelledby="ending-title">
+    <div class="ending-star" aria-hidden="true">✦</div>
+    <h2 id="ending-title">Все подарки<br>доставлены!</h2>
+    <p>Какие подарки развёз Дед Мороз?</p>
+    <div class="recap" id="recap" hidden></div>
+    <div class="ending-buttons">
+      <button type="button" class="recall" id="recall" aria-expanded="false" aria-controls="recap">Подсказка</button>
+      <button type="button" class="recall" id="restart">Повторить</button>
+      <button type="button" class="primary" id="next-level">Следующий уровень</button>
+    </div>
+  </dialog>
+
+  <template id="house-template">
+    <div class="house">
+      <div class="yard"></div>
+      <img class="house-image" src="art/house.webp" alt="">
+      <span class="chimney"></span>
+      <span class="window window-left"></span><span class="window window-right"></span>
+    </div>
+  </template>
+</body>
+</html>
